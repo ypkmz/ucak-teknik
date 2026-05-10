@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Uçak Teknik Servis | Klima, Kombi & Isı Pompası – Sakarya</title>
+  <meta name="description" content="Sakarya'nın tamamına hizmet veren Uçak Teknik Servis. Klima montajı, kombi kurulumu ve ısı pompası bakımında uzman ekip. 0553 680 90 00"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --red:      #d92b2b;
+      --red-dark: #a81e1e;
+      --red-light:#f44336;
+      --navy:     #1a1a2e;
+      --dark:     #111111;
+      --white:    #ffffff;
+      --gray:     #f7f7f7;
+      --text:     #333333;
+      --border:   #e0e0e0;
+      --shadow:   0 4px 24px rgba(0,0,0,0.10);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin:0; padding:0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Open Sans', sans-serif; color: var(--text); background: var(--white); overflow-x:hidden; }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed; top:0; left:0; right:0; z-index:999;
+      background: var(--white);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%;
+      height: 72px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    }
+    .logo img { height: 52px; width: auto; object-fit: contain; }
+    .nav-links { display:flex; gap:32px; list-style:none; align-items:center; }
+    .nav-links a {
+      text-decoration:none; color:var(--text);
+      font-family:'Montserrat',sans-serif; font-size:13px; font-weight:600;
+      letter-spacing:.5px; text-transform:uppercase;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--red); }
+    .nav-wa {
+      background: #25D366; color: var(--white) !important;
+      padding: 9px 18px; border-radius: 6px;
+      display:flex; align-items:center; gap:7px;
+      font-size:13px !important;
+      transition: background .2s !important;
+    }
+    .nav-wa:hover { background: #1da851 !important; }
+    .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; }
+    .hamburger span { display:block; width:26px; height:2px; background:var(--dark); border-radius:2px; transition:.3s; }
+
+    /* ── HERO ── */
+    #anasayfa {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--dark) 0%, #2a0a0a 50%, #1a0000 100%);
+      display: flex; align-items: center;
+      padding: 100px 5% 60px;
+      position: relative; overflow: hidden;
+    }
+    #anasayfa::before {
+      content:'';
+      position:absolute; inset:0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(217,43,43,0.18) 0%, transparent 65%);
+    }
+    .hero-deco {
+      position:absolute; right:-60px; top:50%;
+      transform: translateY(-50%);
+      font-size: clamp(160px,22vw,320px);
+      font-family:'Montserrat',sans-serif; font-weight:900;
+      color: rgba(255,255,255,0.025);
+      letter-spacing:-10px; line-height:1;
+      pointer-events:none; user-select:none;
+    }
+    .hero-content { position:relative; z-index:1; max-width:660px; }
+    .hero-badge {
+      display:inline-flex; align-items:center; gap:8px;
+      background: rgba(217,43,43,0.2);
+      border: 1px solid rgba(217,43,43,0.5);
+      color: #ff6b6b; font-size:11px; font-weight:700;
+      letter-spacing:2px; text-transform:uppercase;
+      padding:6px 16px; border-radius:20px; margin-bottom:28px;
+    }
+    .hero-content h1 {
+      font-family:'Montserrat',sans-serif; font-weight:900;
+      font-size: clamp(38px,6.5vw,80px);
+      line-height:1.05; color:var(--white);
+      margin-bottom:20px;
+    }
+    .hero-content h1 span { color: var(--red-light); }
+    .hero-content p {
+      font-size:17px; line-height:1.8;
+      color:rgba(255,255,255,0.65);
+      max-width:520px; margin-bottom:40px;
+    }
+    .hero-btns { display:flex; gap:16px; flex-wrap:wrap; margin-bottom:56px; }
+    .btn-red {
+      background: var(--red); color:var(--white);
+      font-family:'Montserrat',sans-serif; font-weight:700; font-size:14px;
+      letter-spacing:.5px; padding:15px 34px; border-radius:7px;
+      text-decoration:none; display:inline-flex; align-items:center; gap:8px;
+      transition: background .2s, transform .2s;
+    }
+    .btn-red:hover { background:var(--red-dark); transform:translateY(-2px); }
+    .btn-wa-hero {
+      background:#25D366; color:var(--white);
+      font-family:'Montserrat',sans-serif; font-weight:700; font-size:14px;
+      letter-spacing:.5px; padding:15px 34px; border-radius:7px;
+      text-decoration:none; display:inline-flex; align-items:center; gap:8px;
+      transition: background .2s, transform .2s;
+    }
+    .btn-wa-hero:hover { background:#1da851; transform:translateY(-2px); }
+    .hero-stats { display:flex; gap:48px; flex-wrap:wrap; }
+    .stat { }
+    .stat-num {
+      font-family:'Montserrat',sans-serif; font-weight:900;
+      font-size:40px; line-height:1; color:var(--red-light);
+    }
+    .stat-lbl { font-size:12px; color:rgba(255,255,255,0.45); letter-spacing:.5px; margin-top:4px; }
+
+    /* ── SECTIONS ── */
+    section { padding:90px 5%; }
+    .sec-tag {
+      display:inline-block; font-size:11px; font-weight:700;
+      letter-spacing:2.5px; text-transform:uppercase; color:var(--red);
+      margin-bottom:10px;
+    }
+    .sec-title {
+      font-family:'Montserrat',sans-serif; font-weight:900;
+      font-size: clamp(30px,4.5vw,52px); line-height:1.1;
+      color:var(--dark); margin-bottom:14px;
+    }
+    .sec-sub { font-size:16px; line-height:1.8; color:#666; max-width:560px; }
+
+    /* ── HAKKIMIZDA ── */
+    #hakkimizda { background:var(--gray); }
+    .about-grid {
+      display:grid; grid-template-columns:1fr 1fr;
+      gap:72px; align-items:center; margin-top:56px;
+    }
+    .about-card {
+      background:var(--red); border-radius:16px; padding:48px 44px;
+      color:var(--white); position:relative; overflow:hidden;
+    }
+    .about-card::after {
+      content:'✈';
+      position:absolute; right:-10px; bottom:-20px;
+      font-size:140px; opacity:.08; pointer-events:none; line-height:1;
+    }
+    .about-card h3 {
+      font-family:'Montserrat',sans-serif; font-weight:900;
+      font-size:26px; margin-bottom:16px;
+    }
+    .about-card p { font-size:15px; line-height:1.8; opacity:.9; }
+    .about-card .ac-stat {
+      margin-top:32px; display:flex; gap:36px;
+    }
+    .ac-s-num {
+      font-family:'Montserrat',sans-serif; font-weight:900;
+      font-size:36px; line-height:1;
+    }
+    .ac-s-lbl { font-size:11px; opacity:.75; letter-spacing:.5px; margin-top:4px; }
+
+    .about-list { list-style:none; display:flex; flex-direction:column; gap:18px; margin-top:10px; }
+    .about-list li { display:flex; gap:14px; align-items:flex-start; }
+    .chk {
+      flex-shrink:0; width:26px; height:26px;
+      background:var(--red); border-radius:50%;
+      display:flex; align-items:center; justify-content:center;
+      color:var(--white); font-size:12px; font-weight:700; margin-top:2px;
+    }
+    .about-list li p { font-size:15px; line-height:1.7; color:#555; }
+    .about-list li p strong { color:var(--dark); }
+
+    /* ── HİZMETLER ── */
+    #hizmetler { background:var(--white); }
+    .services-grid {
+      display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+      gap:24px; margin-top:56px;
+    }
+    .srv-card {
+      border:1.5px solid var(--border); border-radius:12px;
+      padding:36px 30px; background:var(--white);
+      transition: transform .25s, box-shadow .25s, border-color .25s;
+      position:relative; overflow:hidden;
+    }
+    .srv-card::before {
+      content:''; position:absolute; left:0; top:0; bottom:0;
+      width:4px; background:var(--red);
+      transform:scaleY(0); transform-origin:top;
+      transition: transform .3s;
+    }
+    .srv-card:hover { transform:translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,0.10); border-color:transparent; }
+    .srv-card:hover::before { transform:scaleY(1); }
+    .srv-icon { font-size:38px; margin-bottom:18px; display:block; }
+    .srv-card h3 {
+      font-family:'Montserrat',sans-serif; font-weight:700;
+      font-size:18px; color:var(--dark); margin-bottom:10px;
+    }
+    .srv-card p { font-size:14px; line-height:1.75; color:#666; }
+    .srv-tag {
+      display:inline-block; margin-top:18px;
+      font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase;
+      color:var(--red); background:rgba(217,43,43,.08);
+      padding:4px 12px; border-radius:20px;
+    }
+
+    /* ── WHATSAPP FLOAT ── */
+    .wa-float {
+      position:fixed; bottom:28px; right:28px; z-index:900;
+      width:60px; height:60px;
+      background:#25D366; border-radius:50%;
+      display:flex; align-items:center; justify-content:center;
+      box-shadow: 0 6px 24px rgba(37,211,102,.45);
+      text-decoration:none;
+      animation: waPulse 2s infinite;
+    }
+    .wa-float svg { width:30px; height:30px; fill:white; }
+    @keyframes waPulse {
+      0%,100% { box-shadow: 0 6px 24px rgba(37,211,102,.45); }
+      50%      { box-shadow: 0 6px 36px rgba(37,211,102,.70); }
+    }
+
+    /* ── İLETİŞİM ── */
+    #iletisim { background:var(--gray); }
+    .contact-grid {
+      display:grid; grid-template-columns:1fr 1fr;
+      gap:60px; margin-top:56px; align-items:start;
+    }
+    .c-items { display:flex; flex-direction:column; gap:24px; }
+    .c-item { display:flex; gap:18px; align-items:flex-start; }
+    .c-icon {
+      flex-shrink:0; width:52px; height:52px; border-radius:12px;
+      background:var(--red); color:var(--white);
+      display:flex; align-items:center; justify-content:center; font-size:22px;
+    }
+    .c-item h4 { font-size:11px; text-transform:uppercase; letter-spacing:1px; color:#999; margin-bottom:4px; }
+    .c-item a, .c-item p { font-size:16px; font-weight:600; color:var(--dark); text-decoration:none; }
+    .c-item a:hover { color:var(--red); }
+
+    .wa-btn-big {
+      display:flex; align-items:center; gap:14px;
+      background:#25D366; color:var(--white);
+      font-family:'Montserrat',sans-serif; font-weight:700; font-size:16px;
+      padding:18px 32px; border-radius:10px; text-decoration:none;
+      margin-top:32px;
+      box-shadow: 0 6px 20px rgba(37,211,102,.35);
+      transition: background .2s, transform .2s;
+    }
+    .wa-btn-big:hover { background:#1da851; transform:translateY(-2px); }
+    .wa-btn-big svg { width:26px; height:26px; fill:white; flex-shrink:0; }
+
+    .map-box {
+      border-radius:14px; overflow:hidden;
+      box-shadow: var(--shadow); height:320px;
+    }
+    .map-box iframe { width:100%; height:100%; border:none; }
+
+    /* ── FOOTER ── */
+    footer {
+      background:var(--dark); color:rgba(255,255,255,.45);
+      text-align:center; padding:28px 5%; font-size:13px;
+    }
+    footer strong { color:var(--red); }
+
+    /* ── FADE IN ── */
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(28px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+    .hero-badge  { animation: fadeUp .6s .1s both; }
+    .hero-content h1 { animation: fadeUp .6s .25s both; }
+    .hero-content p  { animation: fadeUp .6s .4s both; }
+    .hero-btns       { animation: fadeUp .6s .55s both; }
+    .hero-stats      { animation: fadeUp .6s .7s both; }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:900px){
+      .about-grid,.contact-grid { grid-template-columns:1fr; gap:36px; }
+    }
+    @media(max-width:640px){
+      .nav-links { display:none; flex-direction:column; position:absolute; top:72px; left:0; right:0; background:var(--white); padding:20px 5%; gap:20px; box-shadow:0 8px 20px rgba(0,0,0,.08); }
+      .nav-links.open { display:flex; }
+      .hamburger { display:flex; }
+      .hero-stats { gap:28px; }
+      .wa-float { bottom:20px; right:20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- WHATSAPP FLOAT BUTTON -->
+<a href="https://wa.me/905536809000?text=Merhaba,%20hizmet%20almak%20istiyorum%20bilgi%20verir%20misiniz%3F" target="_blank" class="wa-float" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="#anasayfa" class="logo">
+    <img src="data:image/webp;base64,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" alt="Uçak Teknik Servis Logo"/>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#anasayfa">Anasayfa</a></li>
+    <li><a href="#hakkimizda">Hakkımızda</a></li>
+    <li><a href="#hizmetler">Hizmetler</a></li>
+    <li><a href="#iletisim">İletişim</a></li>
+    <li>
+      <a href="https://wa.me/905536809000?text=Merhaba,%20hizmet%20almak%20istiyorum%20bilgi%20verir%20misiniz%3F" target="_blank" class="nav-wa">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp
+      </a>
+    </li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="anasayfa">
+  <div class="hero-deco">UÇAK</div>
+  <div class="hero-content">
+    <div class="hero-badge">✦ Sakarya'nın Tamamına Hizmet</div>
+    <h1>KLİMA, KOMBİ &<br/><span>ISI POMPASI</span><br/>UZMANLARI</h1>
+    <p>2021'den bu yana Sakarya'da 6–10 kişilik uzman ekibimizle montaj, bakım ve arıza hizmetleri sunuyoruz. Hızlı, güvenilir ve profesyonel.</p>
+    <div class="hero-btns">
+      <a href="tel:05536809000" class="btn-red">📞 Hemen Ara</a>
+      <a href="https://wa.me/905536809000?text=Merhaba,%20hizmet%20almak%20istiyorum%20bilgi%20verir%20misiniz%3F" target="_blank" class="btn-wa-hero">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp'tan Yaz
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">500+</div>
+        <div class="stat-lbl">Mutlu Müşteri</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">4+</div>
+        <div class="stat-lbl">Yıllık Deneyim</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">7/24</div>
+        <div class="stat-lbl">Ulaşılabilir Ekip</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HAKKIMIZDA -->
+<section id="hakkimizda">
+  <div class="about-grid">
+    <div>
+      <div class="about-card">
+        <h3>Uçak Teknik Servis</h3>
+        <p>2021 yılında Sakarya'da kurulan firmamız, klima, kombi ve ısı pompası alanında uzmanlaşmış, deneyimli 6–10 kişilik ekibiyle tüm Sakarya ilçelerine hizmet vermektedir. Müşteri memnuniyeti her zaman önceliğimizdir.</p>
+        <div class="ac-stat">
+          <div>
+            <div class="ac-s-num">500+</div>
+            <div class="ac-s-lbl">Mutlu Müşteri</div>
+          </div>
+          <div>
+            <div class="ac-s-num">3</div>
+            <div class="ac-s-lbl">Hizmet Dalı</div>
+          </div>
+          <div>
+            <div class="ac-s-num">%100</div>
+            <div class="ac-s-lbl">Müşteri Odaklı</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="sec-tag">Hakkımızda</div>
+      <h2 class="sec-title">Neden Bizi Seçmelisiniz?</h2>
+      <p class="sec-sub">Güven, hız ve kalite üzerine kurulu hizmet anlayışımızla fark yaratıyoruz.</p>
+      <ul class="about-list" style="margin-top:28px;">
+        <li>
+          <div class="chk">✓</div>
+          <p><strong>Uzman Kadro:</strong> Alanında deneyimli, eğitimli teknisyenlerden oluşan 6–10 kişilik ekip.</p>
+        </li>
+        <li>
+          <div class="chk">✓</div>
+          <p><strong>Tüm Sakarya'ya Hizmet:</strong> İl sınırları içinde her ilçeye hızlı ulaşım ve müdahale.</p>
+        </li>
+        <li>
+          <div class="chk">✓</div>
+          <p><strong>Klima, Kombi & Isı Pompası:</strong> Üç farklı sistemde uzmanlaşmış tek adres.</p>
+        </li>
+        <li>
+          <div class="chk">✓</div>
+          <p><strong>WhatsApp ile Kolay İletişim:</strong> Mesajınızı atın, hemen dönelim.</p>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- HİZMETLER -->
+<section id="hizmetler">
+  <div style="text-align:center;">
+    <div class="sec-tag">Hizmetlerimiz</div>
+    <h2 class="sec-title">Sunduğumuz Hizmetler</h2>
+    <p class="sec-sub" style="margin:0 auto;">Klima, kombi ve ısı pompası sistemlerinde ihtiyacınız olan her şey.</p>
+  </div>
+  <div class="services-grid">
+    <div class="srv-card">
+      <span class="srv-icon">❄️</span>
+      <h3>Klima Montajı</h3>
+      <p>Split, multi-split ve kaset tipi klimaların profesyonel kurulumu. Doğru yerleştirme ve güvenli boru tesisatıyla uzun ömürlü kullanım.</p>
+      <span class="srv-tag">Montaj</span>
+    </div>
+    <div class="srv-card">
+      <span class="srv-icon">🔧</span>
+      <h3>Klima Bakımı & Arıza</h3>
+      <p>Periyodik filtre temizliği, gaz kontrolü ve arıza giderme. Klimanızın verimi düşmesin.</p>
+      <span class="srv-tag">Bakım</span>
+    </div>
+    <div class="srv-card">
+      <span class="srv-icon">💨</span>
+      <h3>Klima Gaz Dolumu</h3>
+      <p>R32, R410A ve diğer tüm gazlarda şarj işlemi. Kaçak tespiti ve güvenli gaz dolumu.</p>
+      <span class="srv-tag">Gaz Şarjı</span>
+    </div>
+    <div class="srv-card">
+      <span class="srv-icon">🔥</span>
+      <h3>Kombi Montajı</h3>
+      <p>Her marka ve modelde kombi kurulumu. Baca bağlantısı, tesisat ve devreye alma dahil.</p>
+      <span class="srv-tag">Montaj</span>
+    </div>
+    <div class="srv-card">
+      <span class="srv-icon">🛠️</span>
+      <h3>Kombi Bakımı & Arıza</h3>
+      <p>Yıllık periyodik servis, hata kodu çözümü ve yedek parça değişimi. Kışa hazır kombi.</p>
+      <span class="srv-tag">Servis</span>
+    </div>
+    <div class="srv-card">
+      <span class="srv-icon">♨️</span>
+      <h3>Isı Pompası</h3>
+      <p>Isı pompası kurulumu, bakımı ve arıza gidermede uzman ekip desteği. Enerji tasarruflu ısınma.</p>
+      <span class="srv-tag">Montaj & Bakım</span>
+    </div>
+  </div>
+</section>
+
+<!-- İLETİŞİM -->
+<section id="iletisim">
+  <div style="text-align:center;">
+    <div class="sec-tag">İletişim</div>
+    <h2 class="sec-title">Bize Ulaşın</h2>
+    <p class="sec-sub" style="margin:0 auto;">Randevu almak veya bilgi almak için bizi arayın ya da WhatsApp'tan yazın.</p>
+  </div>
+  <div class="contact-grid">
+    <div class="c-items">
+      <div class="c-item">
+        <div class="c-icon">📞</div>
+        <div>
+          <h4>Telefon</h4>
+          <a href="tel:05536809000">0553 680 90 00</a>
+        </div>
+      </div>
+      <div class="c-item">
+        <div class="c-icon">📍</div>
+        <div>
+          <h4>Hizmet Bölgesi</h4>
+          <p>Sakarya'nın Tüm İlçeleri</p>
+        </div>
+      </div>
+      <div class="c-item">
+        <div class="c-icon">🕐</div>
+        <div>
+          <h4>Çalışma Saatleri</h4>
+          <p>Haftanın 7 Günü</p>
+        </div>
+      </div>
+      <a href="https://wa.me/905536809000?text=Merhaba,%20hizmet%20almak%20istiyorum%20bilgi%20verir%20misiniz%3F" target="_blank" class="wa-btn-big">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp'tan Sohbet Başlat
+      </a>
+    </div>
+    <div class="map-box">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d96256.28788474435!2d30.334440!3d40.769432!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cb5bde79c72751%3A0x8b89e0fbe1ad6d5c!2sSakarya!5e0!3m2!1str!2str!4v1715000000000"
+        allowfullscreen="" loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <strong>Uçak Teknik Servis</strong> — Tüm hakları saklıdır. | Klima, Kombi & Isı Pompası Montaj ve Bakım | Sakarya</p>
+</footer>
+
+<script>
+  function toggleMenu(){
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+  document.querySelectorAll('#navLinks a').forEach(a=>{
+    a.addEventListener('click',()=>{
+      document.getElementById('navLinks').classList.remove('open');
+    });
+  });
+  // Active nav highlight on scroll
+  const secs = document.querySelectorAll('section[id]');
+  window.addEventListener('scroll',()=>{
+    let pos = window.scrollY + 80;
+    secs.forEach(sec=>{
+      const lnk = document.querySelector('.nav-links a[href="#'+sec.id+'"]');
+      if(!lnk) return;
+      if(pos >= sec.offsetTop && pos < sec.offsetTop + sec.offsetHeight){
+        document.querySelectorAll('.nav-links a').forEach(a=>a.style.color='');
+        lnk.style.color='#d92b2b';
+      }
+    });
+  });
+</script>
+</body>
+</html>
